@@ -1,0 +1,222 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class SubscriptionPlanSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        $plans = [
+            [
+                'name' => 'مجاني',
+                'description' => 'خطة مجانية مع ميزات أساسية',
+                'type' => 'basic',
+                'target_role' => 'racer',
+                'monthly_price' => 0.00,
+                'yearly_price' => 0.00,
+                'currency' => 'SAR',
+                'max_racers' => 0,
+                'max_races' => 5,
+                'max_clubs' => 0,
+                'max_members' => 0,
+                'has_advanced_reports' => false,
+                'has_custom_certificates' => false,
+                'has_api_access' => false,
+                'has_email_support' => false,
+                'has_phone_support' => false,
+                'has_priority_support' => false,
+                'has_custom_branding' => false,
+                'has_bulk_operations' => false,
+                'features' => json_encode([
+                    'basic_tracking',
+                    'race_participation',
+                    'basic_analytics'
+                ]),
+                'permissions' => json_encode([]),
+                'is_active' => true,
+                'is_popular' => false,
+                'sort_order' => 1,
+                'color' => '#9E9E9E',
+                'trial_days' => 0,
+                'has_trial' => false,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'فضي',
+                'description' => 'خطة فضية مع ميزات متقدمة',
+                'type' => 'standard',
+                'target_role' => 'racer',
+                'monthly_price' => 29.99,
+                'yearly_price' => 299.00,
+                'currency' => 'SAR',
+                'max_racers' => 0,
+                'max_races' => 20,
+                'max_clubs' => 0,
+                'max_members' => 0,
+                'has_advanced_reports' => true,
+                'has_custom_certificates' => false,
+                'has_api_access' => false,
+                'has_email_support' => true,
+                'has_phone_support' => false,
+                'has_priority_support' => false,
+                'has_custom_branding' => false,
+                'has_bulk_operations' => false,
+                'features' => json_encode([
+                    'basic_tracking',
+                    'race_participation',
+                    'advanced_analytics',
+                    'email_support',
+                    'advanced_reports'
+                ]),
+                'permissions' => json_encode([]),
+                'is_active' => true,
+                'is_popular' => false,
+                'sort_order' => 2,
+                'color' => '#C0C0C0',
+                'trial_days' => 7,
+                'has_trial' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'ذهبي',
+                'description' => 'خطة ذهبية مع جميع الميزات',
+                'type' => 'premium',
+                'target_role' => 'racer',
+                'monthly_price' => 59.99,
+                'yearly_price' => 575.00,
+                'currency' => 'SAR',
+                'max_racers' => 0,
+                'max_races' => 0, // Unlimited
+                'max_clubs' => 0,
+                'max_members' => 0,
+                'has_advanced_reports' => true,
+                'has_custom_certificates' => true,
+                'has_api_access' => true,
+                'has_email_support' => true,
+                'has_phone_support' => true,
+                'has_priority_support' => true,
+                'has_custom_branding' => true,
+                'has_bulk_operations' => true,
+                'features' => json_encode([
+                    'basic_tracking',
+                    'race_participation',
+                    'advanced_analytics',
+                    'priority_support',
+                    'custom_branding',
+                    'live_tracking',
+                    'detailed_reports',
+                    'api_access',
+                    'custom_certificates',
+                    'phone_support',
+                    'bulk_operations'
+                ]),
+                'permissions' => json_encode([]),
+                'is_active' => true,
+                'is_popular' => true,
+                'sort_order' => 3,
+                'color' => '#FFD700',
+                'trial_days' => 14,
+                'has_trial' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'نادي أساسي',
+                'description' => 'خطة للنوادي الصغيرة',
+                'type' => 'standard',
+                'target_role' => 'club',
+                'monthly_price' => 99.99,
+                'yearly_price' => 999.00,
+                'currency' => 'SAR',
+                'max_racers' => 50,
+                'max_races' => 0, // Unlimited
+                'max_clubs' => 0,
+                'max_members' => 50,
+                'has_advanced_reports' => true,
+                'has_custom_certificates' => true,
+                'has_api_access' => false,
+                'has_email_support' => true,
+                'has_phone_support' => true,
+                'has_priority_support' => true,
+                'has_custom_branding' => true,
+                'has_bulk_operations' => true,
+                'features' => json_encode([
+                    'club_management',
+                    'member_management',
+                    'race_organization',
+                    'advanced_analytics',
+                    'custom_branding',
+                    'priority_support',
+                    'bulk_operations',
+                    'custom_certificates'
+                ]),
+                'permissions' => json_encode([]),
+                'is_active' => true,
+                'is_popular' => false,
+                'sort_order' => 4,
+                'color' => '#4CAF50',
+                'trial_days' => 14,
+                'has_trial' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'اتحاد',
+                'description' => 'خطة للاتحادات الرياضية',
+                'type' => 'enterprise',
+                'target_role' => 'federation',
+                'monthly_price' => 299.99,
+                'yearly_price' => 2999.00,
+                'currency' => 'SAR',
+                'max_racers' => 0, // Unlimited
+                'max_races' => 0, // Unlimited
+                'max_clubs' => 20,
+                'max_members' => 500,
+                'has_advanced_reports' => true,
+                'has_custom_certificates' => true,
+                'has_api_access' => true,
+                'has_email_support' => true,
+                'has_phone_support' => true,
+                'has_priority_support' => true,
+                'has_custom_branding' => true,
+                'has_bulk_operations' => true,
+                'features' => json_encode([
+                    'federation_management',
+                    'club_management',
+                    'member_management',
+                    'race_organization',
+                    'advanced_analytics',
+                    'custom_branding',
+                    'api_access',
+                    'priority_support',
+                    'bulk_operations',
+                    'custom_certificates',
+                    'white_label'
+                ]),
+                'permissions' => json_encode([]),
+                'is_active' => true,
+                'is_popular' => false,
+                'sort_order' => 5,
+                'color' => '#9C27B0',
+                'trial_days' => 30,
+                'has_trial' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ];
+
+        DB::table('subscription_plans')->insert($plans);
+        
+        $this->command->info('Subscription plans seeded successfully!');
+    }
+}

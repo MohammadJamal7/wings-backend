@@ -1,0 +1,1352 @@
+{
+  "info": {
+    "name": "Wings Backend API",
+    "description": "Postman collection for the Wings Backend Laravel API. Set {{base_url}} to your API base (e.g., http://localhost:8000/api) and {{token}} to your Sanctum auth token after login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"John Doe\", \"email\": \"john@example.com\", \"password\": \"password123\", \"password_confirmation\": \"password123\"}"},
+            "url": {"raw": "{{base_url}}/auth/register", "host": ["{{base_url}}"], "path": ["auth", "register"]}
+          }
+        },
+        {
+          "name": "Login",
+          "event": [{"listen": "test", "script": {"exec": ["if (pm.response.code === 200) { pm.collectionVariables.set('token', pm.response.json().token); }"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\": \"john@example.com\", \"password\": \"password123\"}"},
+            "url": {"raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"]}
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/auth/logout", "host": ["{{base_url}}"], "path": ["auth", "logout"]}
+          }
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/auth/refresh", "host": ["{{base_url}}"], "path": ["auth", "refresh"]}
+          }
+        },
+        {
+          "name": "Validate Remember Token",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"token\": \"remember_token_here\"}"},
+            "url": {"raw": "{{base_url}}/auth/validate-remember-token", "host": ["{{base_url}}"], "path": ["auth", "validate-remember-token"]}
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\": \"john@example.com\"}"},
+            "url": {"raw": "{{base_url}}/auth/forgot-password", "host": ["{{base_url}}"], "path": ["auth", "forgot-password"]}
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\": \"john@example.com\", \"token\": \"reset_token\", \"password\": \"newpassword\", \"password_confirmation\": \"newpassword\"}"},
+            "url": {"raw": "{{base_url}}/auth/reset-password", "host": ["{{base_url}}"], "path": ["auth", "reset-password"]}
+          }
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"token\": \"verification_token\"}"},
+            "url": {"raw": "{{base_url}}/auth/verify-email", "host": ["{{base_url}}"], "path": ["auth", "verify-email"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Profile",
+      "item": [
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"]}
+          }
+        },
+        {
+          "name": "Get User Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/user/statistics", "host": ["{{base_url}}"], "path": ["user", "statistics"]}
+          }
+        },
+        {
+          "name": "Get User Achievements",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/user/achievements", "host": ["{{base_url}}"], "path": ["user", "achievements"]}
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated Name\"}"},
+            "url": {"raw": "{{base_url}}/user", "host": ["{{base_url}}"], "path": ["user"]}
+          }
+        },
+        {
+          "name": "Upload Avatar",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "formdata", "formdata": [{"key": "avatar", "type": "file", "src": []}]},
+            "url": {"raw": "{{base_url}}/user/avatar", "host": ["{{base_url}}"], "path": ["user", "avatar"]}
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"current_password\": \"oldpass\", \"password\": \"newpass\", \"password_confirmation\": \"newpass\"}"},
+            "url": {"raw": "{{base_url}}/user/change-password", "host": ["{{base_url}}"], "path": ["user", "change-password"]}
+          }
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/user/delete-account", "host": ["{{base_url}}"], "path": ["user", "delete-account"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Get Clubs",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/clubs", "host": ["{{base_url}}"], "path": ["clubs"]}
+          }
+        },
+        {
+          "name": "Test",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/test", "host": ["{{base_url}}"], "path": ["test"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Debug",
+      "item": [
+        {
+          "name": "Get Debug Info",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/debug/info", "host": ["{{base_url}}"], "path": ["debug", "info"]}
+          }
+        },
+        {
+          "name": "Create Test Participants",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/debug/create-test-participant", "host": ["{{base_url}}"], "path": ["debug", "create-test-participant"]}
+          }
+        },
+        {
+          "name": "Get Routes",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/debug/routes", "host": ["{{base_url}}"], "path": ["debug", "routes"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Federation",
+      "item": [
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/dashboard", "host": ["{{base_url}}"], "path": ["v1", "federation", "dashboard"]}
+          }
+        },
+        {
+          "name": "Get Reports",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/reports", "host": ["{{base_url}}"], "path": ["v1", "federation", "reports"]}
+          }
+        },
+        {
+          "name": "Get Clubs Detailed Report",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/reports/clubs/detailed", "host": ["{{base_url}}"], "path": ["v1", "federation", "reports", "clubs", "detailed"]}
+          }
+        },
+        {
+          "name": "Get Clubs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/clubs", "host": ["{{base_url}}"], "path": ["v1", "federation", "clubs"]}
+          }
+        },
+        {
+          "name": "Store Club",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"New Club\"}"},
+            "url": {"raw": "{{base_url}}/v1/federation/clubs", "host": ["{{base_url}}"], "path": ["v1", "federation", "clubs"]}
+          }
+        },
+        {
+          "name": "Show Club",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/clubs/1", "host": ["{{base_url}}"], "path": ["v1", "federation", "clubs", "1"]}
+          }
+        },
+        {
+          "name": "Update Club",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated Club\"}"},
+            "url": {"raw": "{{base_url}}/v1/federation/clubs/1", "host": ["{{base_url}}"], "path": ["v1", "federation", "clubs", "1"]}
+          }
+        },
+        {
+          "name": "Delete Club",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/clubs/1", "host": ["{{base_url}}"], "path": ["v1", "federation", "clubs", "1"]}
+          }
+        },
+        {
+          "name": "Get Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/races", "host": ["{{base_url}}"], "path": ["v1", "federation", "races"]}
+          }
+        },
+        {
+          "name": "Get Race Details",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/races/1", "host": ["{{base_url}}"], "path": ["v1", "federation", "races", "1"]}
+          }
+        },
+        {
+          "name": "Approve Race",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/races/1/approve", "host": ["{{base_url}}"], "path": ["v1", "federation", "races", "1", "approve"]}
+          }
+        },
+        {
+          "name": "Reject Race",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/races/1/reject", "host": ["{{base_url}}"], "path": ["v1", "federation", "races", "1", "reject"]}
+          }
+        },
+        {
+          "name": "Issue Certificates",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/races/1/certificates", "host": ["{{base_url}}"], "path": ["v1", "federation", "races", "1", "certificates"]}
+          }
+        },
+        {
+          "name": "Get Members",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/members", "host": ["{{base_url}}"], "path": ["v1", "federation", "members"]}
+          }
+        },
+        {
+          "name": "Update Member Status",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"status\": \"active\"}"},
+            "url": {"raw": "{{base_url}}/v1/federation/members/1/status", "host": ["{{base_url}}"], "path": ["v1", "federation", "members", "1", "status"]}
+          }
+        },
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/settings", "host": ["{{base_url}}"], "path": ["v1", "federation", "settings"]}
+          }
+        },
+        {
+          "name": "Update Settings",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"setting\": \"value\"}"},
+            "url": {"raw": "{{base_url}}/v1/federation/settings", "host": ["{{base_url}}"], "path": ["v1", "federation", "settings"]}
+          }
+        },
+        {
+          "name": "Reset Settings",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/v1/federation/settings/reset", "host": ["{{base_url}}"], "path": ["v1", "federation", "settings", "reset"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pigeons",
+      "item": [
+        {
+          "name": "List Pigeons",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/pigeons", "host": ["{{base_url}}"], "path": ["pigeons"]}
+          }
+        },
+        {
+          "name": "Create Pigeon",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"My Pigeon\", \"ring_number\": \"12345\"}"},
+            "url": {"raw": "{{base_url}}/pigeons", "host": ["{{base_url}}"], "path": ["pigeons"]}
+          }
+        },
+        {
+          "name": "Show Pigeon",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/pigeons/1", "host": ["{{base_url}}"], "path": ["pigeons", "1"]}
+          }
+        },
+        {
+          "name": "Update Pigeon",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated Pigeon\"}"},
+            "url": {"raw": "{{base_url}}/pigeons/1", "host": ["{{base_url}}"], "path": ["pigeons", "1"]}
+          }
+        },
+        {
+          "name": "Delete Pigeon",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/pigeons/1", "host": ["{{base_url}}"], "path": ["pigeons", "1"]}
+          }
+        },
+        {
+          "name": "Get Pigeon Stats",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/pigeons/1/stats", "host": ["{{base_url}}"], "path": ["pigeons", "1", "stats"]}
+          }
+        },
+        {
+          "name": "Get Pigeon History",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/pigeons/1/history", "host": ["{{base_url}}"], "path": ["pigeons", "1", "history"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Races",
+      "item": [
+        {
+          "name": "List Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races", "host": ["{{base_url}}"], "path": ["races"]}
+          }
+        },
+        {
+          "name": "Create Race",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"New Race\"}"},
+            "url": {"raw": "{{base_url}}/races", "host": ["{{base_url}}"], "path": ["races"]}
+          }
+        },
+        {
+          "name": "Show Race",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1", "host": ["{{base_url}}"], "path": ["races", "1"]}
+          }
+        },
+        {
+          "name": "Update Race",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated Race\"}"},
+            "url": {"raw": "{{base_url}}/races/1", "host": ["{{base_url}}"], "path": ["races", "1"]}
+          }
+        },
+        {
+          "name": "Delete Race",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1", "host": ["{{base_url}}"], "path": ["races", "1"]}
+          }
+        },
+        {
+          "name": "Get Registered Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/registered", "host": ["{{base_url}}"], "path": ["races", "registered"]}
+          }
+        },
+        {
+          "name": "Get Available Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/available", "host": ["{{base_url}}"], "path": ["races", "available"]}
+          }
+        },
+        {
+          "name": "Get All Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/all", "host": ["{{base_url}}"], "path": ["races", "all"]}
+          }
+        },
+        {
+          "name": "Get My Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/my-races", "host": ["{{base_url}}"], "path": ["races", "my-races"]}
+          }
+        },
+        {
+          "name": "Get Participating Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/participating", "host": ["{{base_url}}"], "path": ["races", "participating"]}
+          }
+        },
+        {
+          "name": "Get Registered Races Alt",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/registered-races", "host": ["{{base_url}}"], "path": ["races", "registered-races"]}
+          }
+        },
+        {
+          "name": "Join Race",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"pigeon_id\": 1}"},
+            "url": {"raw": "{{base_url}}/races/1/join", "host": ["{{base_url}}"], "path": ["races", "1", "join"]}
+          }
+        },
+        {
+          "name": "Leave Race",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/leave", "host": ["{{base_url}}"], "path": ["races", "1", "leave"]}
+          }
+        },
+        {
+          "name": "Get Race Participants",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/participants", "host": ["{{base_url}}"], "path": ["races", "1", "participants"]}
+          }
+        },
+        {
+          "name": "Get Race Results",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/results", "host": ["{{base_url}}"], "path": ["races", "1", "results"]}
+          }
+        },
+        {
+          "name": "Get Race Live Tracking",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/live", "host": ["{{base_url}}"], "path": ["races", "1", "live"]}
+          }
+        },
+        {
+          "name": "Debug Races",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/debug/any", "host": ["{{base_url}}"], "path": ["races", "debug", "any"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Race Participants",
+      "item": [
+        {
+          "name": "List Participants",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/participants", "host": ["{{base_url}}"], "path": ["races", "1", "participants"]}
+          }
+        },
+        {
+          "name": "Register Participant",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"pigeon_id\": 1}"},
+            "url": {"raw": "{{base_url}}/races/1/participants/register", "host": ["{{base_url}}"], "path": ["races", "1", "participants", "register"]}
+          }
+        },
+        {
+          "name": "Unregister Participant",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/participants/unregister", "host": ["{{base_url}}"], "path": ["races", "1", "participants", "unregister"]}
+          }
+        },
+        {
+          "name": "Show Participant",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/participants/1", "host": ["{{base_url}}"], "path": ["races", "1", "participants", "1"]}
+          }
+        },
+        {
+          "name": "Update Participant",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"status\": \"active\"}"},
+            "url": {"raw": "{{base_url}}/races/1/participants/1", "host": ["{{base_url}}"], "path": ["races", "1", "participants", "1"]}
+          }
+        },
+        {
+          "name": "Delete Participant",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/participants/1", "host": ["{{base_url}}"], "path": ["races", "1", "participants", "1"]}
+          }
+        },
+        {
+          "name": "Get Participants Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/participants/statistics", "host": ["{{base_url}}"], "path": ["races", "1", "participants", "statistics"]}
+          }
+        },
+        {
+          "name": "Get Live Tracking",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/races/1/participants/live-tracking", "host": ["{{base_url}}"], "path": ["races", "1", "participants", "live-tracking"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trainings",
+      "item": [
+        {
+          "name": "List Trainings",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/trainings", "host": ["{{base_url}}"], "path": ["trainings"]}
+          }
+        },
+        {
+          "name": "Create Training",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"New Training\"}"},
+            "url": {"raw": "{{base_url}}/trainings", "host": ["{{base_url}}"], "path": ["trainings"]}
+          }
+        },
+        {
+          "name": "Show Training",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/trainings/1", "host": ["{{base_url}}"], "path": ["trainings", "1"]}
+          }
+        },
+        {
+          "name": "Update Training",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated Training\"}"},
+            "url": {"raw": "{{base_url}}/trainings/1", "host": ["{{base_url}}"], "path": ["trainings", "1"]}
+          }
+        },
+        {
+          "name": "Delete Training",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/trainings/1", "host": ["{{base_url}}"], "path": ["trainings", "1"]}
+          }
+        },
+        {
+          "name": "Get Training Results",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/trainings/1/results", "host": ["{{base_url}}"], "path": ["trainings", "1", "results"]}
+          }
+        },
+        {
+          "name": "Save Training Results",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"results\": []}"},
+            "url": {"raw": "{{base_url}}/trainings/1/results", "host": ["{{base_url}}"], "path": ["trainings", "1", "results"]}
+          }
+        },
+        {
+          "name": "Add Pigeon to Training",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"pigeon_id\": 1}"},
+            "url": {"raw": "{{base_url}}/trainings/1/pigeons", "host": ["{{base_url}}"], "path": ["trainings", "1", "pigeons"]}
+          }
+        },
+        {
+          "name": "Remove Pigeon from Training",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/trainings/1/pigeons", "host": ["{{base_url}}"], "path": ["trainings", "1", "pigeons"]}
+          }
+        },
+        {
+          "name": "Get Training Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/trainings/1/statistics", "host": ["{{base_url}}"], "path": ["trainings", "1", "statistics"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications", "host": ["{{base_url}}"], "path": ["notifications"]}
+          }
+        },
+        {
+          "name": "Create Notification",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"title\": \"New Notification\"}"},
+            "url": {"raw": "{{base_url}}/notifications", "host": ["{{base_url}}"], "path": ["notifications"]}
+          }
+        },
+        {
+          "name": "Show Notification",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/1", "host": ["{{base_url}}"], "path": ["notifications", "1"]}
+          }
+        },
+        {
+          "name": "Update Notification",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"title\": \"Updated\"}"},
+            "url": {"raw": "{{base_url}}/notifications/1", "host": ["{{base_url}}"], "path": ["notifications", "1"]}
+          }
+        },
+        {
+          "name": "Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/1", "host": ["{{base_url}}"], "path": ["notifications", "1"]}
+          }
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/statistics", "host": ["{{base_url}}"], "path": ["notifications", "statistics"]}
+          }
+        },
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/settings", "host": ["{{base_url}}"], "path": ["notifications", "settings"]}
+          }
+        },
+        {
+          "name": "Update Settings",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"settings\": {}}"},
+            "url": {"raw": "{{base_url}}/notifications/settings", "host": ["{{base_url}}"], "path": ["notifications", "settings"]}
+          }
+        },
+        {
+          "name": "Mark All as Read",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/mark-all-read", "host": ["{{base_url}}"], "path": ["notifications", "mark-all-read"]}
+          }
+        },
+        {
+          "name": "Mark as Read",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/1/mark-read", "host": ["{{base_url}}"], "path": ["notifications", "1", "mark-read"]}
+          }
+        },
+        {
+          "name": "Mark as Unread",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/1/mark-unread", "host": ["{{base_url}}"], "path": ["notifications", "1", "mark-unread"]}
+          }
+        },
+        {
+          "name": "Archive Notification",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/1/archive", "host": ["{{base_url}}"], "path": ["notifications", "1", "archive"]}
+          }
+        },
+        {
+          "name": "Dismiss Notification",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/notifications/1/dismiss", "host": ["{{base_url}}"], "path": ["notifications", "1", "dismiss"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "List Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions", "host": ["{{base_url}}"], "path": ["subscriptions"]}
+          }
+        },
+        {
+          "name": "Create Subscription",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"plan_id\": 1}"},
+            "url": {"raw": "{{base_url}}/subscriptions", "host": ["{{base_url}}"], "path": ["subscriptions"]}
+          }
+        },
+        {
+          "name": "Show Subscription",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/1", "host": ["{{base_url}}"], "path": ["subscriptions", "1"]}
+          }
+        },
+        {
+          "name": "Update Subscription",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"status\": \"active\"}"},
+            "url": {"raw": "{{base_url}}/subscriptions/1", "host": ["{{base_url}}"], "path": ["subscriptions", "1"]}
+          }
+        },
+        {
+          "name": "Delete Subscription",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/1", "host": ["{{base_url}}"], "path": ["subscriptions", "1"]}
+          }
+        },
+        {
+          "name": "Get Plans",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/plans", "host": ["{{base_url}}"], "path": ["subscriptions", "plans"]}
+          }
+        },
+        {
+          "name": "Subscribe",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"plan_id\": 1}"},
+            "url": {"raw": "{{base_url}}/subscriptions/subscribe", "host": ["{{base_url}}"], "path": ["subscriptions", "subscribe"]}
+          }
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/statistics", "host": ["{{base_url}}"], "path": ["subscriptions", "statistics"]}
+          }
+        },
+        {
+          "name": "Get Payment History",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/payment-history", "host": ["{{base_url}}"], "path": ["subscriptions", "payment-history"]}
+          }
+        },
+        {
+          "name": "Get Invoice History",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/invoice-history", "host": ["{{base_url}}"], "path": ["subscriptions", "invoice-history"]}
+          }
+        },
+        {
+          "name": "Get Race Fees",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/race-fees", "host": ["{{base_url}}"], "path": ["subscriptions", "race-fees"]}
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/1/cancel", "host": ["{{base_url}}"], "path": ["subscriptions", "1", "cancel"]}
+          }
+        },
+        {
+          "name": "Renew Subscription",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/1/renew", "host": ["{{base_url}}"], "path": ["subscriptions", "1", "renew"]}
+          }
+        },
+        {
+          "name": "Downgrade to Free",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/subscriptions/downgrade-to-free", "host": ["{{base_url}}"], "path": ["subscriptions", "downgrade-to-free"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shop",
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/shop/categories", "host": ["{{base_url}}"], "path": ["shop", "categories"]}
+          }
+        },
+        {
+          "name": "Get Category",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/shop/categories/1", "host": ["{{base_url}}"], "path": ["shop", "categories", "1"]}
+          }
+        },
+        {
+          "name": "Get Products",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/shop/products", "host": ["{{base_url}}"], "path": ["shop", "products"]}
+          }
+        },
+        {
+          "name": "Get Featured Products",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/shop/products/featured", "host": ["{{base_url}}"], "path": ["shop", "products", "featured"]}
+          }
+        },
+        {
+          "name": "Get Products on Sale",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/shop/products/sale", "host": ["{{base_url}}"], "path": ["shop", "products", "sale"]}
+          }
+        },
+        {
+          "name": "Get Product",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "{{base_url}}/shop/products/1", "host": ["{{base_url}}"], "path": ["shop", "products", "1"]}
+          }
+        },
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/cart", "host": ["{{base_url}}"], "path": ["shop", "cart"]}
+          }
+        },
+        {
+          "name": "Add to Cart",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"product_id\": 1, \"quantity\": 1}"},
+            "url": {"raw": "{{base_url}}/shop/cart/add", "host": ["{{base_url}}"], "path": ["shop", "cart", "add"]}
+          }
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"quantity\": 2}"},
+            "url": {"raw": "{{base_url}}/shop/cart/1", "host": ["{{base_url}}"], "path": ["shop", "cart", "1"]}
+          }
+        },
+        {
+          "name": "Remove from Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/cart/1", "host": ["{{base_url}}"], "path": ["shop", "cart", "1"]}
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/cart", "host": ["{{base_url}}"], "path": ["shop", "cart"]}
+          }
+        },
+        {
+          "name": "Validate Coupon",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"code\": \"DISCOUNT10\"}"},
+            "url": {"raw": "{{base_url}}/shop/coupons/validate", "host": ["{{base_url}}"], "path": ["shop", "coupons", "validate"]}
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"payment_method\": \"stripe\"}"},
+            "url": {"raw": "{{base_url}}/shop/orders", "host": ["{{base_url}}"], "path": ["shop", "orders"]}
+          }
+        },
+        {
+          "name": "Get User Orders",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/orders", "host": ["{{base_url}}"], "path": ["shop", "orders"]}
+          }
+        },
+        {
+          "name": "Get Order",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/orders/1", "host": ["{{base_url}}"], "path": ["shop", "orders", "1"]}
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/orders/1/cancel", "host": ["{{base_url}}"], "path": ["shop", "orders", "1", "cancel"]}
+          }
+        },
+        {
+          "name": "Get All Orders (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/admin/orders", "host": ["{{base_url}}"], "path": ["shop", "admin", "orders"]}
+          }
+        },
+        {
+          "name": "Update Order Status (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"status\": \"shipped\"}"},
+            "url": {"raw": "{{base_url}}/shop/admin/orders/1/status", "host": ["{{base_url}}"], "path": ["shop", "admin", "orders", "1", "status"]}
+          }
+        },
+        {
+          "name": "Get Shop Statistics (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/shop/admin/statistics", "host": ["{{base_url}}"], "path": ["shop", "admin", "statistics"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment",
+      "item": [
+        {
+          "name": "Get Available Gateways",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/payment/gateways", "host": ["{{base_url}}"], "path": ["payment", "gateways"]}
+          }
+        },
+        {
+          "name": "Process Order Payment",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"order_id\": 1, \"gateway\": \"stripe\"}"},
+            "url": {"raw": "{{base_url}}/payment/order", "host": ["{{base_url}}"], "path": ["payment", "order"]}
+          }
+        },
+        {
+          "name": "Process Subscription Payment",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"subscription_id\": 1, \"gateway\": \"stripe\"}"},
+            "url": {"raw": "{{base_url}}/payment/subscription", "host": ["{{base_url}}"], "path": ["payment", "subscription"]}
+          }
+        },
+        {
+          "name": "Verify Payment",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"payment_id\": \"pay_123\"}"},
+            "url": {"raw": "{{base_url}}/payment/verify", "host": ["{{base_url}}"], "path": ["payment", "verify"]}
+          }
+        },
+        {
+          "name": "Refund Payment",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"payment_id\": \"pay_123\", \"amount\": 100}"},
+            "url": {"raw": "{{base_url}}/payment/refund", "host": ["{{base_url}}"], "path": ["payment", "refund"]}
+          }
+        },
+        {
+          "name": "Get Payment History",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/payment/history", "host": ["{{base_url}}"], "path": ["payment", "history"]}
+          }
+        },
+        {
+          "name": "Get Payment Details",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/payment/pay_123", "host": ["{{base_url}}"], "path": ["payment", "pay_123"]}
+          }
+        },
+        {
+          "name": "Handle Webhook",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"event\": \"payment.succeeded\", \"data\": {}}"},
+            "url": {"raw": "{{base_url}}/payment/webhook/stripe", "host": ["{{base_url}}"], "path": ["payment", "webhook", "stripe"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/system/users", "host": ["{{base_url}}"], "path": ["system", "users"]}
+          }
+        },
+        {
+          "name": "Show User",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/system/users/1", "host": ["{{base_url}}"], "path": ["system", "users", "1"]}
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"New User\", \"email\": \"new@example.com\"}"},
+            "url": {"raw": "{{base_url}}/system/users", "host": ["{{base_url}}"], "path": ["system", "users"]}
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated User\"}"},
+            "url": {"raw": "{{base_url}}/system/users/1", "host": ["{{base_url}}"], "path": ["system", "users", "1"]}
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/system/users/1", "host": ["{{base_url}}"], "path": ["system", "users", "1"]}
+          }
+        },
+        {
+          "name": "Get Users Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/system/users/statistics", "host": ["{{base_url}}"], "path": ["system", "users", "statistics"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Company",
+      "item": [
+        {
+          "name": "List Clubs",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/company/clubs", "host": ["{{base_url}}"], "path": ["company", "clubs"]}
+          }
+        },
+        {
+          "name": "Show Club",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/company/clubs/1", "host": ["{{base_url}}"], "path": ["company", "clubs", "1"]}
+          }
+        },
+        {
+          "name": "Create Club",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"New Club\"}"},
+            "url": {"raw": "{{base_url}}/company/clubs", "host": ["{{base_url}}"], "path": ["company", "clubs"]}
+          }
+        },
+        {
+          "name": "Update Club",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated Club\"}"},
+            "url": {"raw": "{{base_url}}/company/clubs/1", "host": ["{{base_url}}"], "path": ["company", "clubs", "1"]}
+          }
+        },
+        {
+          "name": "Delete Club",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/company/clubs/1", "host": ["{{base_url}}"], "path": ["company", "clubs", "1"]}
+          }
+        },
+        {
+          "name": "Toggle Club Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/company/clubs/1/toggle-status", "host": ["{{base_url}}"], "path": ["company", "clubs", "1", "toggle-status"]}
+          }
+        },
+        {
+          "name": "Get Clubs Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/company/clubs/statistics", "host": ["{{base_url}}"], "path": ["company", "clubs", "statistics"]}
+          }
+        },
+        {
+          "name": "Show Profile",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/company/profile", "host": ["{{base_url}}"], "path": ["company", "profile"]}
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Updated Profile\"}"},
+            "url": {"raw": "{{base_url}}/company/profile", "host": ["{{base_url}}"], "path": ["company", "profile"]}
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"current_password\": \"old\", \"password\": \"new\", \"password_confirmation\": \"new\"}"},
+            "url": {"raw": "{{base_url}}/company/profile/change-password", "host": ["{{base_url}}"], "path": ["company", "profile", "change-password"]}
+          }
+        },
+        {
+          "name": "Upload Avatar",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "formdata", "formdata": [{"key": "avatar", "type": "file", "src": []}]},
+            "url": {"raw": "{{base_url}}/company/profile/upload-avatar", "host": ["{{base_url}}"], "path": ["company", "profile", "upload-avatar"]}
+          }
+        },
+        {
+          "name": "Get Profile Statistics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/company/profile/statistics", "host": ["{{base_url}}"], "path": ["company", "profile", "statistics"]}
+          }
+        }
+      ]
+    }
+  ]
+}
